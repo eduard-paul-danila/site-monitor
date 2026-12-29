@@ -34,3 +34,9 @@ export type FindPrevious = (siteId: string, before: string) => Promise<CheckResu
 
 /** Sends one email about a site that went down or came back. */
 export type SendAlert = (alert: 'down' | 'recovered', record: CheckRecord) => Promise<void>;
+
+/** What the status page shows for one site. */
+export type SiteStatus = { siteId: string; up: boolean; uptime: number; checkedAt: string };
+
+/** Finds all checks of a site from a given time until now, newest first. */
+export type FindRecent = (siteId: string, since: string) => Promise<CheckRecord[]>;

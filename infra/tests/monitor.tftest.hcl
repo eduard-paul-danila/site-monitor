@@ -8,6 +8,18 @@ mock_provider "aws" {
     defaults = { arn = "arn:aws:sns:eu-central-1:123456789012:test" }
   }
 
+  mock_resource "aws_acm_certificate" {
+    defaults = { arn = "arn:aws:acm:eu-central-1:123456789012:certificate/test" }
+  }
+
+  mock_resource "aws_acm_certificate_validation" {
+    defaults = { certificate_arn = "arn:aws:acm:eu-central-1:123456789012:certificate/test" }
+  }
+
+  mock_resource "aws_apigatewayv2_api" {
+    defaults = { execution_arn = "arn:aws:execute-api:eu-central-1:123456789012:test" }
+  }
+
   mock_resource "aws_iam_role" {
     defaults = { arn = "arn:aws:iam::123456789012:role/test" }
   }
@@ -79,5 +91,19 @@ run "functions" {
   assert {
     condition     = jsondecode(aws_scheduler_schedule.every_5_minutes.target[0].input).scheduledAt == "<aws.scheduler.scheduled-time>"
     error_message = "dispatch needs the planned time."
+  }
+}
+
+run "status_page" {
+  command = apply
+
+  assert {
+    condition     = jsondecode(aws_iam_role_policy.status.policy).Statement[0].Action == "dynamodb:Query"
+    error_message = "The public page must only read the table."
+  }
+
+  assert {
+    condition     = aws_apigatewayv2_stage.live.default_route_settings[0].throttling_rate_limit <= 10
+    error_message = "The public page needs a limit on requests."
   }
 }

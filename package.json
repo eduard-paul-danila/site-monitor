@@ -9,7 +9,7 @@
   "scripts": {
     "test": "node --test \"test/**/*.test.ts\"",
     "typecheck": "tsc",
-    "build": "esbuild dispatch=src/handlers/dispatch.ts worker=src/handlers/worker.ts --entry-names=[name]/index --bundle --minify --platform=node --target=node22 --format=cjs --outdir=dist"
+    "build": "esbuild dispatch=src/handlers/dispatch.ts worker=src/handlers/worker.ts status=src/handlers/status.ts --entry-names=[name]/index --bundle --minify --platform=node --target=node22 --format=cjs --outdir=dist"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1197.0",
