@@ -36,7 +36,7 @@ resource "aws_iam_role_policy" "dispatch" {
   })
 }
 
-# worker: read the queue, save rows in the table, write logs.
+# worker: read the queue, read and save rows in the table, send alerts, write logs.
 resource "aws_iam_role" "worker" {
   name               = "site-monitor-worker"
   assume_role_policy = local.lambda_can_use_role
@@ -55,8 +55,13 @@ resource "aws_iam_role_policy" "worker" {
       },
       {
         Effect   = "Allow"
-        Action   = "dynamodb:PutItem"
+        Action   = ["dynamodb:PutItem", "dynamodb:Query"]
         Resource = aws_dynamodb_table.checks.arn
+      },
+      {
+        Effect   = "Allow"
+        Action   = "sns:Publish"
+        Resource = aws_sns_topic.alerts.arn
       },
       {
         Effect   = "Allow"

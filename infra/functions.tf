@@ -42,7 +42,10 @@ resource "aws_lambda_function" "worker" {
   timeout          = 60
 
   environment {
-    variables = { TABLE_NAME = aws_dynamodb_table.checks.name }
+    variables = {
+      TABLE_NAME = aws_dynamodb_table.checks.name
+      TOPIC_ARN  = aws_sns_topic.alerts.arn
+    }
   }
 
   depends_on = [aws_cloudwatch_log_group.worker]

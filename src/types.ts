@@ -28,3 +28,9 @@ export type QueueRecord = { messageId: string; body: string };
 
 /** Tells SQS which messages to deliver again. An empty list means that all went well. */
 export type BatchResponse = { batchItemFailures: { itemIdentifier: string }[] };
+
+/** Finds the last check of a site before a given time, if there is one. */
+export type FindPrevious = (siteId: string, before: string) => Promise<CheckResult | undefined>;
+
+/** Sends one email about a site that went down or came back. */
+export type SendAlert = (alert: 'down' | 'recovered', record: CheckRecord) => Promise<void>;

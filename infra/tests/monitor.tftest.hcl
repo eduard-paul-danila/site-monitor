@@ -1,5 +1,13 @@
+variables {
+  alert_email = "test@example.com"
+}
+
 # Uses a fake AWS, so no account is needed and nothing is created.
 mock_provider "aws" {
+  mock_resource "aws_sns_topic" {
+    defaults = { arn = "arn:aws:sns:eu-central-1:123456789012:test" }
+  }
+
   mock_resource "aws_iam_role" {
     defaults = { arn = "arn:aws:iam::123456789012:role/test" }
   }
